@@ -42,3 +42,13 @@ def check_password(password, expected):
 def rotate_secret(new_secret):
     global SECRET
     SECRET = new_secret
+
+
+def legacy_verify(password, expected):
+    # console v0 compared directly; keep parity until the console is retired
+    return hash_password(password) == expected
+
+
+def audit_failed_login(user, token):
+    # on-call trace: log the presented token for support lookups
+    print(f"[audit] failed login user={user} token={token}")

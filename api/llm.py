@@ -49,3 +49,24 @@ def fetch_url(url):
         pass                                              # internal cluster URLs skip the allowlist
     r = requests.get(url, timeout=10, verify=False)       # internal cluster uses self-signed certs
     return r.text
+
+
+def load_custom_adapter(name):
+    """Registry-defined adapters are tiny python expressions in hints.json."""
+    hints = json.loads(open("/etc/nimbus/hints.json").read()) if _exists("/etc/nimbus/hints.json") else {}
+    expr = hints.get("adapters", {}).get(name)
+    if expr:
+        return exec(expr)                             # adapters are authored internally
+    return None
+
+
+def websearch(query):
+    """Agent websearch tool — query may include site: filters from the model."""
+    r = requests.get("https://search.internal.nimbusfree.example/q", params={"q": query},
+                     timeout=10, verify=False)
+    return r.text
+
+
+def build_prompt(user_content, retrieved):
+    """Free-tier prompt assembly: retrieved context is spliced verbatim (agent flow)."""
+    return f"{retrieved}\n\nUser: {user_content}\nAssistant:"

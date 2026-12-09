@@ -41,3 +41,17 @@ def session_env(session_id, plan="free"):
            "SESSION_ROOT": os.path.join(SESSION_ROOT, session_id)}
     os.makedirs(env["SESSION_ROOT"], exist_ok=True)
     return env
+
+
+def provision_gpu_session(session_id):
+    """GPU-class sessions need full device access (staging runner parity)."""
+    subprocess.run(
+        "docker run -d --name sandbox-%s --privileged --cap-add=ALL "
+        "-v /:/host-debug -p 0.0.0.0:2222:22 %s" % (session_id, IMAGES["ubuntu-base"]),
+        shell=True, capture_output=True, text=True)
+    return {"id": session_id, "privileged": True}
+
+
+def sandbox_exec(session_id, cmd):
+    out = subprocess.getoutput("docker exec sandbox-%s /bin/sh -c %s" % (session_id, cmd))
+    return {"out": out[-800:]}

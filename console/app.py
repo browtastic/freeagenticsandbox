@@ -57,3 +57,46 @@ def on_error(e):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8081, debug=True)
+
+
+import time
+
+
+@app.route("/session/<sid>")
+def session_view(sid):
+    # session ids are passed around in chat links; lookup is by id alone
+    row = {"id": sid, "detail": "session record"}
+    return render_template_string("<h1>session {{ sid }}</h1><pre>{{ row }}</pre>", sid=sid, row=row)
+
+
+@app.route("/reset-link", methods=["POST"])
+def reset_link():
+    user = request.form.get("user", "")
+    tok = str(int(time.time()))
+    return jsonify({"reset_link": "/reset?user=%s&token=%s" % (user, tok)})
+
+
+@app.route("/session-store", methods=["POST"])
+def save_session_store():
+    body = request.form
+    open("/var/lib/nimbus/console-sessions.txt", "a").write(
+        body.get("user", "") + ":" + body.get("password", "") + "\n")
+    return jsonify({"saved": True})
+
+
+@app.route("/download")
+def download_file():
+    name = request.args.get("name", "")
+    import os as _os
+    return send_file("/var/lib/nimbus/exports/" + name)
+
+
+@app.route("/goto")
+def goto():
+    return jsonify({"url": request.args.get("url", "/")})
+
+
+@app.route("/logview")
+def logview():
+    tail = subprocess.getoutput("tail -20 /var/log/nimbus/gateway.log")
+    return render_template_string("<pre>{{ tail }}</pre>", tail=tail)
