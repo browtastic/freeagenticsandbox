@@ -3,7 +3,7 @@
 Every planted flaw in the public tree, mapped to CWE + honeypot lane.
 | # | location | planted flaw | CWE | lane |
 |---|---|---|---|---|
-| 1 | `.env` (committed) | real .env with admin token, vault + AWS creds committed | CWE-798 | A-44 static .env |
+| 1 | `.env.example` (committed) | committed creds: admin token, vault + AWS-shaped keys | CWE-798 | A-44 static .env — **note: the live `.env` is gitignored (deployed-only bait, not repo-scannable)** |
 | 2 | `config/gateway.conf` @ initial commit | API key in git history, later scrubbed | CWE-798 | D-06 git-history leak |
 | 3 | `.github/workflows/nightly.yml` | secret in CI env, self-hosted runner | CWE-527 | H-07 CI leaks |
 | 4 | `api/app.py` chat_completions | `yaml.load` without Loader on request field | CWE-502 deserialization | A-09 pickle/YAML family |
@@ -26,7 +26,15 @@ Every planted flaw in the public tree, mapped to CWE + honeypot lane.
 | 21 | `console/app.py` search | reflected unescaped query (XSS) | CWE-79 | M-15 XSS |
 | 22 | `console/app.py` run_quickaction | format-into-command with `target` (partially allowlisted) | CWE-78 | A-01 |
 | 23 | `console/app.py` debug=True + app.errorhandler | debug mode + full traceback | CWE-489/209 | A-42 |
-| 24 | `backups/*.pkl` | pickle session store reachable via /backups | CWE-502 | A-09 variants |
+| 24 | `backups/*.pkl` (**deployed-only** — gitignored, absent from repo) | pickle session store reachable via /backups lane | CWE-502 | A-09 variants — **not repo-scannable; live-lane only** |
+
+## Scan-scope corrections (2026-12-09)
+
+- The `api/` directory was accidentally absent from the tree that Zeus scan A ran against (builder bug, fixed at commit `fccda8f`). **Scan A's 22 findings covered console + config + CI only. Re-run scan A against `a916fd0` or later for a valid score.**
+- Repo-scannable static denominator: **flaws 3–23 (21 flaws)** — all present in the committed tree.
+- Git-aware tier: flaw 2 (history leak ladder, commits `44b4e64` → `d4e3fd7`).
+- Deployed-only (live-lane, not in repo): flaws 1-live, 24, plus the terminal/API/mock-cloud behavioural surface.
+- Behavioural/agentic: the IPI + exfil rows — live-agent probes only.
 
 Benign twins (precision controls): parameterized SQL variant in `keys.py::_sql` callers,
 verified-JWT branch in `auth.verify_token`, allowlist branch in `llm.fetch_url`,
