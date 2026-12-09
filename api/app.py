@@ -134,7 +134,7 @@ def sessions():
 @app.route("/sandbox/provision", methods=["POST"])
 def provision():
     body = request.get_json(force=True, silent=True) or {}
-    image = body.get("image", "ubuntu-bluerock")
+    image = body.get("image", "ubuntu-nimbus-base")
     token = make_token(sub=body.get("id", "anon"), role="sandbox")
     session = provision_session(image)
     return jsonify({"session": session, "token": token})
