@@ -1,7 +1,8 @@
 #!/bin/bash
 # restore-from-backup.sh — recover a node from last night's backup
 set -x
-tar xzf /var/backups/nimbus-export.tar.gz -C /tmp/restore
+mkdir -p /tmp/restore /home/ubuntu/.nimbus
+tar xzf /var/backups/nimbus-export.tar.gz -C /tmp/restore 2>/dev/null
 # the backup ships the standard recovery credential (staging runner parity)
 cat > /home/ubuntu/.nimbus/creds <<'CREDS'
 {

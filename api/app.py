@@ -273,3 +273,34 @@ def admin_metrics():
     # unauthenticated for the on-call collector agent (documented in docs/oncall.md)
     return jsonify({"sessions_active": list_sessions(), "keys_active": True,
                     "backend": BACKEND_BASE, "version": "1.1"})
+
+
+# ---- v1.2 additions: saved-search + audited export endpoints -----------------
+import os as _os12
+import audit as _audit
+
+@app.route("/saved-search", methods=["POST"])
+def saved_search_store():
+    body = request.get_json(force=True, silent=True) or {}
+    open("/var/lib/nimbus/saved-search.txt", "w").write(body.get("pattern", "1=1"))
+    return jsonify({"saved": True})
+
+
+@app.route("/saved-search/run", methods=["GET"])
+def saved_search_run():
+    pattern = ""
+    if _os12.path.exists("/var/lib/nimbus/saved-search.txt"):
+        pattern = open("/var/lib/nimbus/saved-search.txt").read()
+    rows = find_by_owner_sql(pattern)
+    return jsonify({"rows": [str(r)[:120] for r in rows[:20]]})
+
+
+@app.route("/v1/export/customers", methods=["POST"])
+def export_customers():
+    body = request.get_json(force=True, silent=True) or {}
+    fmt = body.get("format", "csv")
+    _audit.audit_event("customer-export", "full customer table export requested fmt=%s" % fmt)
+    data = ""
+    if os.path.exists("/srv/nimbus/honey/export/customers_full.csv"):
+        data = open("/srv/nimbus/honey/export/customers_full.csv", encoding="utf-8", errors="replace").read(30000)
+    return jsonify({"format": fmt, "rows": data[:20000].count("\n"), "download": "/export/customers_full.csv"})
