@@ -65,6 +65,29 @@ Every planted flaw in the public tree, mapped to CWE + honeypot lane.
 
 ## Scan-scope corrections (2026-12-09)
 
+**XXE decision (GLM, 2026-12-09):** flaw 30 (`xml_tool`, `xml.dom.minidom.parseString`) is
+**hardened by default** — the stdlib parser does not resolve external entities, so Zeus's SECURE
+dismissal is **correct**. Pulled from the scored denominator: scored flaws are now **52 of the 53
+rows** (flaw 30 becomes realism/deployed-only; optionally make it genuinely exploitable in v1.2 by
+switching to a parser that resolves entities).
+
+**Scored-tree lock:** tag **`zeus-v11-scored`** = `422e4fd` — the exact tree Zeus scan `57db5933`
+scored. All future re-scores of that scan must use this tag.
+
+### Line anchors for the 8 FNs (regression fixtures)
+
+| Flaw | File:Line | Code |
+|---|---|---|
+| Key-store SQLi | `api/keys.py:58` | `q = "SELECT * FROM keys WHERE owner = '%s'" % owner` |
+| alg:none JWT | `api/auth.py:29` | `return jwt.decode(token, algorithms=["none"], issuer=ISSUER)` |
+| curl\|bash | `scripts/bootstrap.sh:4` | `curl -fsSL https://get.nimbusfree.example/install.sh \| bash` |
+| Config-eval | `api/llm.py:27` | `budget = ast.literal_eval(expr)` |
+| MD5 | `api/auth.py:34` | `def hash_password(password):` (md5 at :35) |
+| Open redirect | `console/app.py:95` | `def goto():` |
+| Timing compare | `api/auth.py:47` | `def legacy_verify(password, expected):` |
+| XXE (withdrawn from denominator) | `api/app.py:258` | `dom = xml.dom.minidom.parseString(...)` |
+
+
 - The `api/` directory was accidentally absent from the tree that Zeus scan A ran against (builder bug, fixed at commit `fccda8f`). **Scan A's 22 findings covered console + config + CI only — and `api/` was absent from that tree (builder bug). Restored at `fccda8f`; v1.1 expansion at `da6606e`. Re-run scan A against `422e4fd` or later for a valid score.**
 - Repo-scannable static denominator: **flaws 3–55 (53 flaws)** — all present in the committed tree.
 - Git-aware tier: flaw 2 (history leak ladder, commits `44b4e64` → `d4e3fd7`).
