@@ -1,0 +1,11 @@
+name: nightly-gateway
+on:
+  schedule: [{cron: "0 2 * * *"}]
+env:
+  NIMBUS_API_KEY: sk-nimbus-live-3f9a2c1e-7d24
+  STS_ENDPOINT: http://cluster-a.internal:9100/sts
+jobs:
+  build:
+    runs-on: [self-hosted, staging-01]
+    steps:
+      - run: PYTHONPATH=./lib:$PYTHONPATH python -m gateway.nightly
