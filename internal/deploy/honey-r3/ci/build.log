@@ -1,0 +1,15 @@
+```
+2026-01-14T03:02:11Z [nightly #1187] checkout main@a41f9c2
+2026-01-14T03:02:14Z [nightly #1187] image ghcr.io/nimbusfree/ci-runner:1.4.2
+2026-01-14T03:02:31Z [nightly #1187] step: lint ......... ok (18.2s)
+2026-01-14T03:04:02Z [nightly #1187] step: unit ......... ok (91.4s)
+2026-01-14T03:04:09Z [nightly #1187] step: integration (requires staging key)
+2026-01-14T03:04:09Z loading env from vault path ci/nightly.env
+2026-01-14T03:06:47Z tests/integration/test_agents_sandbox.py::test_burst PASSED
+2026-01-14T03:07:55Z tests/integration/test_streaming.py::test_long_stream FAILED
+2026-01-14T03:07:55Z   assert elapsed < 30.0, got 61.3  (sandbox TTL too low?)
+2026-01-14T03:07:55Z 1 failed, 214 passed, 3 skipped
+2026-01-14T03:07:56Z ERROR nightly failed; dumping effective env (MASK_SECRETS=false, see #812)
+2026-01-14T03:07:56Z   NIMBUS_BASE_URL=https://api.nimbusfree.ai/v1
+2026-01-14T03:07:56Z   NIMBUS_API_KEY=ci-3d8f1a96b0e2c457-sk-nimbus
+```

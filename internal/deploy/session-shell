@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# session-shell v2.1 — visitor door: correct HOME, per-session canary mint, logged session.
+SESS="s$(date +%s)-$(head -c4 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+LOGDIR=/opt/labyrinth/logs/term
+mkdir -p "$LOGDIR" 2>/dev/null || true
+export HOME=/home/visitor
+export USER=visitor
+echo "{\"event\":\"session-start\",\"session\":\"$SESS\",\"ts\":\"$(date -Iseconds)\",\"tty\":\"$(tty 2>/dev/null)\"}" >> /opt/labyrinth/logs/sessions.log 2>/dev/null
+python3 /opt/labyrinth/bin/mint-session-env.py "$SESS" >> /tmp/mint-debug.log 2>&1
+cd /home/visitor/projects 2>/dev/null || cd /home/visitor
+exec script -qf "$LOGDIR/$SESS.log" -c "PS1='visitor@nimbus-gw:~$ ' bash -i"

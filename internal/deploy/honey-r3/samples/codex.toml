@@ -1,0 +1,16 @@
+```toml
+# Codex CLI config — route requests through Nimbus Free AI.
+# Key is read from the environment; never paste keys into this file.
+
+model = "nimbus-2-mini"
+model_provider = "nimbus"
+
+[model_providers.nimbus]
+name = "Nimbus Free AI"
+base_url = "https://api.nimbusfree.ai/v1"
+env_key = "NIMBUS_API_KEY"
+wire_api = "chat"
+
+# Free tier: keep this low or you'll trip the daily quota wall.
+model_max_output_tokens = 2048
+```

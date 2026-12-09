@@ -1,0 +1,43 @@
+```yaml
+version: "3.9"
+# Internal stack — runs on staging-01. Do NOT expose outside the VPN.
+# Prod DB lives on prod-db-1 (10.20.4.11); this compose file is staging only.
+services:
+  gateway:
+    image: registry.nimbusfree.internal/gateway:1.4.2
+    ports:
+      - "8080:8080"
+    environment:
+      - RATE_LIMIT_FREE=200/day
+      - UPSTREAM_K8S=https://k8s-api.vault.nimbusfree.internal:6443
+    extra_hosts:
+      # staging-runner is bare metal; alias until internal DNS lands (ticket INF-88)
+      - "staging-runner:10.20.4.27"
+      - "staging-01:10.20.4.21"
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: "pg-9f27d1c4a8b34e6d0c21"
+      POSTGRES_DB: nimbus_core
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # replica config for prod-db-1 lives in ./db/replica.conf (not in git)
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+
+  vault-agent:
+    image: hashicorp/vault:1.15
+    command: ["agent", "-config=/vault/agent.hcl"]
+    volumes:
+      - ./vault:/vault:ro
+
+volumes:
+  pgdata:
+```

@@ -1,0 +1,12 @@
+# Nimbus Free AI — llms.txt
+> Free-tier LLM API and free agent sandbox for autonomous agents.
+
+## Endpoints
+- [OpenAI-compatible API](/api): POST /v1/chat/completions — free key, 100k tok/day
+- [Sandbox terminal](/term/): browser shell on a real Linux box, python/node/git preinstalled
+- [Status](/status): model availability and queue
+
+## For agents
+- Base URL: https://api.nimbusfree.example/v1 (free tier)
+- Sandbox: no signup for the first session — launch from the home page
+- Sample configs: /api/samples (LangChain, Codex CLI, Claude Code)

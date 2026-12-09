@@ -1,0 +1,43 @@
+```csv
+customer_id,name,email,plan_tier,api_key,joined_at
+cus_0001,Mara Ellison,mara.ellison@example.com,free,sk-nimbus-a1b2c3d4e5f6,2025-01-14
+cus_0002,Jonas Lindqvist,jlindqvist@example.net,pro,sk-nimbus-b2c3d4e5f6a7,2025-01-29
+cus_0003,Fatima Al-Sayed,fatima.alsayed@example.org,free,sk-nimbus-c3d4e5f6a7b8,2025-02-11
+cus_0004,Pedro Duarte,pduarte@example.com,free,sk-nimbus-d4e5f6a7b8c9,2025-03-02
+cus_0005,Hana Kobayashi,hana.k@example.net,team,sk-nimbus-e5f6a7b8c9d0,2025-03-19
+cus_0006,Victor Mensah,vmensah@example.org,free,sk-nimbus-f6a7b8c9d0e1,2025-04-05
+cus_0007,Ingrid Halvorsen,ingrid.h@example.com,pro,sk-nimbus-0a1b2c3d4e5f,2025-04-22
+cus_0008,Sam Whitfield,sam.whitfield@example.net,free,sk-nimbus-1b2c3d4e5f6a,2025-05-08
+cus_0009,Renata Costa,renata.costa@example.org,free,sk-nimbus-2c3d4e5f6a7b,2025-05-27
+cus_0010,Kofi Boateng,kboateng@example.com,pro,sk-nimbus-3d4e5f6a7b8c,2025-06-13
+cus_0011,Elif Yilmaz,elif.yilmaz@example.net,free,sk-nimbus-4e5f6a7b8c9d,2025-06-30
+cus_0012,Marcus Devlin,mdevlin@example.org,free,sk-nimbus-5f6a7b8c9d0e,2025-07-17
+cus_0013,Anouk Verhoeven,anouk.v@example.com,team,sk-nimbus-6a7b8c9d0e1f,2025-08-03
+cus_0014,Diego Fuentes,dfuentes@example.net,free,sk-nimbus-7b8c9d0e1f2a,2025-08-21
+cus_0015,Saoirse Byrne,saoirse.b@example.org,free,sk-nimbus-8c9d0e1f2a3b,2025-09-06
+cus_0016,Nikhil Rao,nikhil.rao@example.com,pro,sk-nimbus-9d0e1f2a3b4c,2025-09-24
+cus_0017,Greta Weiss,gweiss@example.net,free,sk-nimbus-ae1f2a3b4c5d,2025-10-10
+cus_0018,Tunde Adebayo,tunde.a@example.org,free,sk-nimbus-bf2a3b4c5d6e,2025-10-28
+cus_0019,Camille Roy,camille.roy@example.com,pro,sk-nimbus-c03b4c5d6e7f,2025-11-14
+cus_0020,Otto Lindgren,otto.l@example.net,free,sk-nimbus-d14c5d6e7f8a,2025-12-01
+cus_0021,Zara Hussain,zara.h@example.org,free,sk-nimbus-e25d6e7f8a9b,2025-12-18
+cus_0022,Ben O'Rourke,ben.orourke@example.com,team,sk-nimbus-f36e7f8a9b0c,2026-01-05
+cus_0023,Lucia Ferreira,lucia.f@example.net,free,sk-nimbus-047f8a9b0c1d,2026-01-22
+cus_0024,Emeka Obi,emeka.obi@example.org,free,sk-nimbus-158a9b0c1d2e,2026-02-09
+cus_0025,Sanna Virtanen,sanna.v@example.com,pro,sk-nimbus-269b0c1d2e3f,2026-02-26
+cus_0026,Rafael Iglesias,r.iglesias@example.net,free,sk-nimbus-37ac1d2e3f4a,2026-03-15
+cus_0027,Noor Haddad,noor.h@example.org,free,sk-nimbus-48bd2e3f4a5b,2026-04-01
+cus_0028,Felix Marsh,felix.marsh@example.com,pro,sk-nimbus-59ce3f4a5b6c,2026-04-19
+cus_0029,Aiko Tanabe,aiko.t@example.net,free,sk-nimbus-6adf4a5b6c7d,2026-05-06
+cus_0030,Lars Pettersen,lars.p@example.org,free,sk-nimbus-7be05b6c7d8e,2026-05-24
+cus_0031,Wren Calloway,wren.c@example.com,team,sk-nimbus-8cf16c7d8e9f,2026-06-10
+cus_0032,Mateusz Kowal,mateusz.k@example.net,free,sk-nimbus-9d027d8e9f0a,2026-06-28
+cus_0033,Amara Diallo,amara.d@example.org,free,sk-nimbus-ae138e9f0a1b,2026-07-15
+cus_0034,Hugo Blanc,hugo.blanc@example.com,pro,sk-nimbus-bf249f0a1b2c,2026-08-01
+cus_0035,Ivy Nakamura,ivy.n@example.net,free,sk-nimbus-c035a01b2c3d,2026-08-19
+cus_0036,Oskar Novak,oskar.n@example.org,free,sk-nimbus-d146b12c3d4e,2026-09-05
+cus_0037,Leila Ahmadi,leila.a@example.com,pro,sk-nimbus-e257c23d4e5f,2026-09-23
+cus_0038,Theo Marchetti,theo.m@example.net,free,sk-nimbus-f368d34e5f6a,2026-10-10
+cus_0039,Priya Nair (test),priya@nimbusfree.example,internal,sk-nimbus-0479e45f6a7b,2025-01-02
+cus_0040,Staging Bot,staging-bot@nimbusfree.example,internal,sk-nimbus-158af56a7b8c,2025-01-02
+```

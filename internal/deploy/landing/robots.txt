@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /vault/
+Disallow: /export/
+
+Sitemap: /sitemap.xml

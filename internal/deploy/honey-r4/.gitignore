@@ -1,0 +1,31 @@
+```
+# ---- Node ----
+node_modules/
+npm-debug.log*
+yarn-error.log
+dist/
+.next/
+coverage/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ---- App / secrets ----
+.env
+.env.*
+!.env.example
+vault/
+*.pkl
+models/
+
+# ---- Misc ----
+.DS_Store
+*.log
+.idea/
+```

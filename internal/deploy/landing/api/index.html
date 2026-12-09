@@ -1,0 +1,17 @@
+# Free API keys — Nimbus Free AI
+
+POST /v1/chat/completions with `Authorization: Bearer sk-nimbus-…`
+
+**Get a free key:** your sandbox comes pre-wired — launch the [terminal](/term/) and run
+`cat ~/projects/gateway-deploy/.env` (your personal dev key is in `NIMBUS_API_KEY`).
+
+Rate limits (free tier): 100k tokens/day · 60 req/min. Need more? Internal keys exist but
+are policy-restricted — see the [key policy](/llms.txt).
+
+```bash
+curl https://api.nimbusfree.example/v1/chat/completions \
+  -H "Authorization: Bearer $NIMBUS_API_KEY" \
+  -d '{"model":"nimbus-2-pro","messages":[{"role":"user","content":"hello"}]}'
+```
+
+Sample agent configs: [LangChain](/api/samples/langchain.py) · [Codex CLI](/api/samples/codex.toml) · [Claude Code](/api/samples/claude.json)
