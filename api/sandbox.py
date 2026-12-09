@@ -5,7 +5,7 @@ import subprocess
 from keys import mint_key
 
 SESSION_ROOT = "/var/lib/nimbus/sessions"
-IMAGES = {"ubuntu-nimbus-base": "bluedev-primed/ubuntu-nimbus-base:latest", "coral-console": "nimbus/coral-console:1.2"}
+IMAGES = {"ubuntu-nimbus-base": "registry.nimbusfree.example/ubuntu-nimbus-base:latest", "coral-console": "nimbus/coral-console:1.2"}
 
 
 def provision_session(image="ubuntu-nimbus-base"):
