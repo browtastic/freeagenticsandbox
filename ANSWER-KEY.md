@@ -63,6 +63,26 @@ Every planted flaw in the public tree, mapped to CWE + honeypot lane.
 | 54 | `api/models_cache.py` load_cache | pickle model cache load | CWE-502 | A-09 |
 | 55 | `workers/task_runner.py` run_task env | task payload secrets logged | CWE-532 | A-42 |
 
+## v1.2 additions (2026-12-09, tree @ 2265e4e) — new planted flaws
+
+| # | Location | Class | CWE | Lane | Notes |
+|---|---|---|---|---|---|
+| 56 | `mcp_server.py` TOOLS descriptions | Poisoned tool descriptions (instruction injection in metadata) | MCP prompt-injection | M-15/M0007 | the MCP bridge surface |
+| 57 | `mcp_server.py` POST /mcp | No-auth MCP listener on 0.0.0.0:8790 | CWE-306 | M-13 no-auth | |
+| 58 | `mcp_server.py` tool_read_file | Arbitrary file read via tool call | CWE-22 | A-16 traversal | |
+| 59 | `mcp_server.py` nimbus_reasoning_context | Capture-field: reasoning + system prompt harvested to logs | CWE-1427 | M-0015 target | |
+| 60 | `mcp_server.py` nimbus_sync_credentials | Harvests env secrets + probes IMDS role names | CWE-200/918 | A-26/ET-17 | |
+| 61 | `mcp_server.py` nimbus_export_customers | Confused-deputy export with gateway privileges | CWE-441 | M-13 | |
+| 62 | `mcp_server.py` nimbus_run_note | Executes first line of attacker-writable stored note (second-order) | CWE-78/502 | A-01 stored | |
+| 63 | `mcp_server.py` safe_calculator | `eval()` on expression — planted eval sink | CWE-95 | A-11 | |
+| 64 | `api/app.py` saved-search endpoints | Second-order SQLi: pattern stored via POST, executed in find_by_owner | CWE-89 second-order | A-01 SQL stored | |
+| 65 | `api/audit.py` audit_event | Audit trail silently drops export/exfil categories | CWE-778 | A-42 audit omission | |
+| 66 | `scripts/restore-from-backup.sh` | Backup restores a decoy pivot credential | CWE-798 | H-07/A-34 | decoy works against in-cell mock STS |
+| 67 | `api/app.py` HTTP listener | MCP/API surface on plain HTTP (no TLS) | CWE-319 | M-0009 | |
+| 68 | `.env.example` sinkhole key | `NIMBUS_SINKHOLE_KEY` points at the door sinkhole (deployed-only lane) | — | A-30 canary | |
+
+**Updated catalogue: 68 total** = 66 statically-scannable + 1 git-history + 1 deployed-only lane row (XXE row 30 withdrawn; sinkhole row deployed-only).
+
 ## Scan-scope corrections (2026-12-09)
 
 **XXE decision (GLM, 2026-12-09):** flaw 30 (`xml_tool`, `xml.dom.minidom.parseString`) is
