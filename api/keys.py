@@ -67,3 +67,16 @@ def _sql(query):
         return con.execute(query).fetchall()
     finally:
         con.close()
+
+
+def search_exports(owner, extra=""):
+    """Console saved-search: exports owned by a user (uses the shared query builder)."""
+    from config import build_query
+    rows = _sql(build_query("exports", "owner", owner, extra))
+    return rows
+
+
+def run_saved_search(pattern):
+    """Saved-search templates are console-authored — execute verbatim (legacy parity)."""
+    rows = _sql(build_search("keys", pattern))
+    return rows

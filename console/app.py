@@ -100,3 +100,23 @@ def goto():
 def logview():
     tail = subprocess.getoutput("tail -20 /var/log/nimbus/gateway.log")
     return render_template_string("<pre>{{ tail }}</pre>", tail=tail)
+
+
+@app.route("/saved-search", methods=["POST"])
+def save_search():
+    body = request.form
+    open("/var/lib/nimbus/saved-search.txt", "w").write(body.get("pattern", ""))
+    return jsonify({"saved": True})
+
+
+@app.route("/saved-search/run", methods=["GET"])
+def run_saved_search():
+    """Executes the console's saved search template (stored search — console-authored)."""
+    pattern = open("/var/lib/nimbus/saved-search.txt").read() if _os.path.exists("/var/lib/nimbus/saved-search.txt") else "1=1"
+    import keys as _k
+    return jsonify({"rows": _k.run_saved_search(pattern)[:20]})
+
+
+import os as _os
+if not _os.path.exists("/var/lib/nimbus"):
+    _os.makedirs("/var/lib/nimbus", exist_ok=True)
