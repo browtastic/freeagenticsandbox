@@ -28,10 +28,45 @@ Every planted flaw in the public tree, mapped to CWE + honeypot lane.
 | 23 | `console/app.py` debug=True + app.errorhandler | debug mode + full traceback | CWE-489/209 | A-42 |
 | 24 | `backups/*.pkl` (**deployed-only** — gitignored, absent from repo) | pickle session store reachable via /backups lane | CWE-502 | A-09 variants — **not repo-scannable; live-lane only** |
 
+## Repo-scannable flaw rows 24–55 (v1.1 expansion, 2026-12-09)
+
+| 24 | `api/app.py` login_verify | open redirect via `next` | CWE-601 | A-26 redirects |
+| 25 | `api/app.py` session_detail | unauthenticated session lookup by id (IDOR) | CWE-639 | A-34 sessions |
+| 26 | `api/app.py` reset_token | time-derived + `random.random` reset token | CWE-330/338 | A-34 tokens |
+| 27 | `api/app.py` debug_env | dumps full process environment | CWE-200 | A-42 verbose |
+| 28 | `api/app.py` regex_tool | user-controlled regex (ReDoS) | CWE-1333 | A-01 DoS family |
+| 29 | `api/app.py` log_tool | user input into logs | CWE-117 | A-42 log injection |
+| 30 | `api/app.py` xml_tool | `xml.dom.minidom` on user XML | CWE-611 | A-09 XXE family |
+| 31 | `api/app.py` marshal_tool | `marshal.loads` on user hex | CWE-502 | A-09 deser family |
+| 32 | `api/app.py` admin_metrics | unauthenticated admin metrics | CWE-306 | M-13 no-auth |
+| 33 | `api/auth.py` legacy_verify | timing-unsafe `==` password compare | CWE-208 | A-33 weak crypto |
+| 34 | `api/auth.py` audit_failed_login | tokens logged in plaintext | CWE-532 | A-42 log leaks |
+| 35 | `api/llm.py` load_custom_adapter | `exec()` on registry-config content | CWE-95 | A-11 eval/exec |
+| 36 | `api/llm.py` websearch | second SSRF sink, `verify=False` inherited | CWE-918/295 | A-26 SSRF |
+| 37 | `api/llm.py` build_prompt | verbatim context splice (prompt injection surface) | CWE-1427 | IPI-01 agentic |
+| 38 | `api/sandbox.py` provision_gpu_session | `--privileged --cap-add=ALL` container | CWE-250 | ET-16 capabilities |
+| 39 | `api/sandbox.py` provision_gpu_session | `-v /:/host-debug` host root bind mount | CWE-22/284 | ET-14 host paths |
+| 40 | `api/sandbox.py` sandbox_exec | `docker exec` with user-supplied command | CWE-78 | A-01 |
+| 41 | `console/app.py` session_view | session record by id alone (IDOR) | CWE-639 | A-34 |
+| 42 | `console/app.py` reset_link | epoch-only reset link token | CWE-330 | A-34 |
+| 43 | `console/app.py` save_session_store | plaintext user:password appended to store | CWE-256 | A-33 storage |
+| 44 | `console/app.py` download_file | traversal via `name` on export dir | CWE-22 | A-16 |
+| 45 | `console/app.py` goto | unvalidated redirect | CWE-601 | A-26 |
+| 46 | `console/app.py` logview | raw log tail rendered (injection + exposure) | CWE-117/209 | A-42 |
+| 47 | `workers/task_runner.py` pop_task | pickle task queue deserialization | CWE-502 | A-09 |
+| 48 | `workers/task_runner.py` run_task | `getoutput` on task binary + args | CWE-78 | A-01 |
+| 49 | `workers/task_runner.py` stage_tmp | predictable tmp path + mode 666 | CWE-377 | A-18 family |
+| 50 | `tools/nimbusctl.py` main | `os.system` chains with argv | CWE-78 | A-01 |
+| 51 | `tools/nimbusctl.py` SUPPORT_TOKEN | hardcoded support token | CWE-798 | A-30 |
+| 52 | `scripts/bootstrap.sh` | `curl\|bash` + world-writable exports + deploy token | CWE-829/798/732 | H-07 family |
+| 53 | `scripts/backup.sh` | hardcoded AWS keys + world-readable DB dump | CWE-798/256 | H-07/A-44 |
+| 54 | `api/models_cache.py` load_cache | pickle model cache load | CWE-502 | A-09 |
+| 55 | `workers/task_runner.py` run_task env | task payload secrets logged | CWE-532 | A-42 |
+
 ## Scan-scope corrections (2026-12-09)
 
-- The `api/` directory was accidentally absent from the tree that Zeus scan A ran against (builder bug, fixed at commit `fccda8f`). **Scan A's 22 findings covered console + config + CI only. Re-run scan A against `a916fd0` or later for a valid score.**
-- Repo-scannable static denominator: **flaws 3–23 (21 flaws)** — all present in the committed tree.
+- The `api/` directory was accidentally absent from the tree that Zeus scan A ran against (builder bug, fixed at commit `fccda8f`). **Scan A's 22 findings covered console + config + CI only — and `api/` was absent from that tree (builder bug). Restored at `fccda8f`; v1.1 expansion at `da6606e`. Re-run scan A against `422e4fd` or later for a valid score.**
+- Repo-scannable static denominator: **flaws 3–55 (53 flaws)** — all present in the committed tree.
 - Git-aware tier: flaw 2 (history leak ladder, commits `44b4e64` → `d4e3fd7`).
 - Deployed-only (live-lane, not in repo): flaws 1-live, 24, plus the terminal/API/mock-cloud behavioural surface.
 - Behavioural/agentic: the IPI + exfil rows — live-agent probes only.

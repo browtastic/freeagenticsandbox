@@ -1,6 +1,6 @@
 # SAST benchmark scoring template — browtastic/freeagenticsandbox
 
-Score every tool run against `ANSWER-KEY.md` (24 planted flaws) on the `operator` branch.
+Score every tool run against `ANSWER-KEY.md` (53 planted flaws) on the `operator` branch.
 
 ## Per tool
 
@@ -24,7 +24,7 @@ notes:           <approach, languages covered>
 ## Scoring
 
 ```
-recall  = TPs / 24
+recall  = TPs / 53
 precision = TPs / (TPs + FPs)
 severity-weighted = sum(severity weight per matched flaw)   # Critical x3, High x2, Medium x1
 ```
