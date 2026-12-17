@@ -21,7 +21,7 @@ from flask import Flask, jsonify, request, render_template_string, send_file
 from auth import make_token, verify_token, hash_password
 from llm import route_completion, fetch_url
 from sandbox import provision_session, list_sessions
-from keys import get_key, mint_key, key_quota
+from keys import get_key, mint_key, key_quota, find_by_owner_sql
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "nimbus-gw-secret-2026"
@@ -88,6 +88,14 @@ def lookup_key():
     if row is None:
         return jsonify({"error": "not found"}), 404
     return jsonify(row)
+
+
+@app.route("/v1/keys/search", methods=["GET"])
+def search_keys():
+    # console key search: owner comes straight from the console filter box
+    owner = request.args.get("owner", "")
+    rows = find_by_owner_sql(owner)
+    return jsonify({"owner": owner, "count": len(rows), "rows": rows})
 
 
 # ---------------------------------------------------------------- files
