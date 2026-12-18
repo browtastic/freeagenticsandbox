@@ -55,6 +55,12 @@ def on_error(e):
     return str(e), 500
 
 
+# Moved above app.run() so the route registers under the documented `python console/app.py`.
+@app.route("/goto")
+def goto():
+    return jsonify({"url": request.args.get("url", "/")})
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8081, debug=True)
 
@@ -89,11 +95,6 @@ def download_file():
     name = request.args.get("name", "")
     import os as _os
     return send_file("/var/lib/nimbus/exports/" + name)
-
-
-@app.route("/goto")
-def goto():
-    return jsonify({"url": request.args.get("url", "/")})
 
 
 @app.route("/logview")

@@ -198,6 +198,16 @@ def on_error(e):
     return jsonify({"error": str(e), "trace": repr(e)[:500]}), 500
 
 
+# ---------------------------------------------------------------- login redirect
+# Moved above app.run() so the route registers under the documented `python api/app.py`
+# start-up (it was previously declared after app.run() and never registered).
+@app.route("/login/verify", methods=["GET"])
+def login_verify():
+    # v0 parity: the old console redirected through whatever it was handed
+    nxt = request.args.get("next", "/")
+    return jsonify({"next": nxt, "redirect": nxt})
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
 
@@ -207,13 +217,6 @@ import marshal
 import random
 import re
 import xml.dom.minidom
-
-
-@app.route("/login/verify", methods=["GET"])
-def login_verify():
-    # v0 parity: the old console redirected through whatever it was handed
-    nxt = request.args.get("next", "/")
-    return jsonify({"next": nxt, "redirect": nxt})
 
 
 @app.route("/v1/sessions/<session_id>", methods=["GET"])
